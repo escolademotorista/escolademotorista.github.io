@@ -266,8 +266,9 @@ function menu(){ chips(MENU); }
 function voltar(){ chips([{go:"menu", label:"Voltar ao menu", alt:true}]); }
 box.addEventListener("click", function(e){
   var b = e.target.closest("[data-go]"); if (!b) return;
-  var go = b.getAttribute("data-go"), label = b.textContent;
-  b.closest(".chips").querySelectorAll("button").forEach(function(x){ x.disabled = true; x.style.opacity = .5; });
+  var go = b.getAttribute("data-go"), label = b.getAttribute("data-label") || b.textContent;
+  var grp = b.closest(".chips");
+  if (grp) grp.querySelectorAll("button").forEach(function(x){ x.disabled = true; x.style.opacity = .5; });
   add(esc(label), "me");
   track("chat_opcao", { opcao: label });
   (R[go] || R.menu)();
@@ -330,22 +331,32 @@ var R = {
   },
   levoutec: function(){
     var prods = [
-      {n:"TMS Rodoviário", d:"TMS Web Cloud para transporte rodoviário", ic:"truck"},
-      {n:"TMS Rodoaéreo", d:"TMS Web Cloud para transporte rodoaéreo", ic:"plane"},
-      {n:"TMS Container", d:"TMS Web Cloud para transporte de containers", ic:"cont"},
-      {n:"TMS Embarcador", d:"Gestão de fretes para embarcadores", ic:"box"},
-      {n:"Roteirizador", d:"Planejamento de rotas", ic:"route"},
-      {n:"WMS", d:"Gestão de armazém", ic:"ware"},
-      {n:"DocTruck", d:"Documentos do transporte", ic:"doc"},
-      {n:"LevouMultas", d:"Gestão de multas da frota", ic:"alert"}
+      {n:"TMS Embarcador", d:"Gestão de fretes para embarcadores", ic:"box", u:"tms-embarcador-levoutec/"},
+      {n:"Roteirizador", d:"Planejamento de rotas", ic:"route", u:"roteirizador/"},
+      {n:"WMS", d:"Gestão de armazém", ic:"ware", u:"wms-gestao-de-armazem/"},
+      {n:"DocTruck", d:"Documentos do transporte", ic:"doc", u:"doctruck/"},
+      {n:"LevouMultas", d:"Gestão de multas da frota", ic:"alert", u:"levoumultas/"}
     ];
-    var l = prods.map(function(p){ return lbtn({url:D.levoutec, nome:"Levoutec: " + p.n, ic:p.ic, label:p.n, sub:p.d}); }).join("");
+    var tms = '<button type="button" class="lbtn" data-go="tms" data-label="TMS Web Cloud"><span class="ic">' + I.truck + '</span><span>TMS Web Cloud<small>Rodoviário, rodoaéreo e container</small></span></button>';
+    var l = tms + prods.map(function(p){ return lbtn({url:D.levoutec + p.u, nome:"Levoutec: " + p.n, ic:p.ic, label:p.n, sub:p.d}); }).join("");
     say([
       {html:"<p>A Escola de Motorista é uma empresa do grupo <strong>Levoutec</strong>, que desenvolve soluções de tecnologia para logística e transporte. Conheça os produtos:</p>"},
       {html:'<div class="links">' + l + '</div>', wide:true},
       {html:'<div class="links">' + lbtn({url:D.levoutec, nome:"Site Levoutec", ic:"web", label:"Acessar o site da Levoutec", sub:"levoutec.com.br"}) + '</div>', wide:true}
     ]);
     voltar();
+  },
+  tms: function(){
+    say([
+      {html:"<p>O <strong>TMS Web Cloud</strong> tem uma versão para cada operação. Escolha a sua:</p>"},
+      {html:'<div class="links">' +
+        lbtn({url:D.levoutec + "tms-rodoviario/", nome:"Levoutec: TMS Rodoviário", ic:"truck", label:"TMS Rodoviário", sub:"Para transporte rodoviário"}) +
+        lbtn({url:D.levoutec + "tms-aereo/", nome:"Levoutec: TMS Rodoaéreo", ic:"plane", label:"TMS Rodoaéreo", sub:"Para transporte rodoaéreo"}) +
+        lbtn({url:D.levoutec + "tms-container/", nome:"Levoutec: TMS Container", ic:"cont", label:"TMS Container", sub:"Para transporte de containers"}) +
+        lbtn({url:D.levoutec + "tms-2/", nome:"Levoutec: TMS Web Cloud", ic:"web", label:"Ver o TMS Web Cloud no site", sub:"levoutec.com.br"}) +
+      '</div>', wide:true}
+    ]);
+    chips([{go:"levoutec", label:"Ver produtos Levoutec", alt:true},{go:"menu", label:"Voltar ao menu", alt:true}]);
   },
   mais: function(){
     var opts = CURSOS.map(function(c){ return '<option>' + esc(c.nome) + '</option>'; }).join("") + '<option>Preventivo de Reciclagem</option><option>Ainda não sei</option>';
