@@ -169,6 +169,7 @@ var D = {
   instagramTxt: "@escolademotorista",
   facebook: "https://www.facebook.com/profile.php?id=61594974177802",
   linkedin: "https://www.linkedin.com/company/145237436/",
+  levoutec: "https://levoutec.com.br/",
   endereco: "Travessa Varsóvia, 75 D, Presidente Médici, Chapecó/SC",
   horario: "Segunda a sexta, das 8h às 18h",
   depoimentos: []          /* [PENDENTE] copiar como recebidos: {nome:"", texto:""} */
@@ -249,6 +250,7 @@ var MENU = [
   {go:"cursos", label:"Cursos"},
   {go:"onde", label:"Onde estamos"},
   {go:"siga", label:"Siga a gente"},
+  {go:"levoutec", label:"Grupo Levoutec"},
   {go:"mais", label:"Quero saber mais"}
 ];
 if (D.depoimentos.length) MENU.splice(3, 0, {go:"clientes", label:"O que dizem os clientes"});
@@ -316,6 +318,14 @@ var R = {
       lbtn({url:"mailto:" + D.email, nome:"E-mail", ic:"mail", label:"E-mail", sub:D.email})
     ].join("");
     say([{html:"Acompanhe a Escola de Motorista:"},{html:'<div class="links">' + l + '</div>', wide:true}]);
+    voltar();
+  },
+  levoutec: function(){
+    say([
+      {html:"<p>A Escola de Motorista é uma empresa do grupo <strong>Levoutec</strong>, que desenvolve soluções de tecnologia para logística e transporte.</p>"},
+      {html:'<div class="levou"><span>Uma empresa<br>do grupo</span><img src="' + IMG.levoutec + '" alt="Levoutec"></div>', wide:true},
+      {html:'<div class="links">' + lbtn({url:D.levoutec, nome:"Site Levoutec", ic:"web", label:"Conheça a Levoutec", sub:"levoutec.com.br"}) + '</div>', wide:true}
+    ]);
     voltar();
   },
   mais: function(){
